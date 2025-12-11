@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>늘좋은 일상돌봄·영양센터</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f7f5f2;
+    }
+    header {
+      background: linear-gradient(120deg, #f7c9a9, #f6e2b8);
+      padding: 18px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 20px;
+      display: inline-block;
+    }
+    nav {
+      float: right;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    nav a {
+      margin-left: 16px;
+      text-decoration: none;
+      color: #444;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .hero {
+      background: #fffaf4;
+      border-bottom: 1px solid #f0e2d4;
+    }
+    .hero-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 40px 0 32px;
+      gap: 24px;
+    }
+    .hero-text {
+      flex: 1 1 260px;
+    }
+    .hero-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 16px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: #fff;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      border: 1px solid #f0d5c3;
+      margin-bottom: 10px;
+    }
+    .hero-cta {
+      margin-top: 8px;
+    }
+    .hero-cta a {
+      display: inline-block;
+      background: #f29c72;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 14px;
+      margin-right: 8px;
+    }
+    .hero-cta a.outline {
+      background: transparent;
+      color: #f29c72;
+      border: 1px solid #f29c72;
+    }
+    .hero-illu {
+      flex: 1 1 220px;
+      text-align: center;
+      font-size: 13px;
+      color: #888;
+    }
+    .hero-box {
+      display: inline-block;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid #f0e2d4;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+    }
+
+    section {
+      padding: 32px 0;
+      background: #f7f5f2;
+    }
+    section:nth-of-type(even) {
+      background: #ffffff;
+    }
+    h2 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 18px;
+    }
+    .two-col {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .two-col > div {
+      flex: 1 1 260px;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid #eee0d4;
+    }
+    .card h3 {
+      font-size: 16px;
+      margin-top: 0;
+      margin-bottom: 6px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fff1e2;
+      color: #b96b3b;
+      margin-bottom: 6px;
+    }
+    ul {
+      padding-left: 18px;
+      margin: 6px 0;
+      font-size: 14px;
+    }
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .pill {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f5eee7;
+    }
+    .highlight-box {
+      background: #fffaf4;
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid #f0d5c3;
+      font-size: 13px;
+    }
+    .step-list {
+      counter-reset: step;
+      list-style: none;
+      padding-left: 0;
+      font-size: 14px;
+    }
+    .step-list li {
+      margin-bottom: 8px;
+      position: relative;
+      padding-left: 26px;
+    }
+    .step-list li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #f29c72;
+      color: #fff;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+    }
+    .contact-box > div {
+      flex: 1 1 240px;
+    }
+    footer {
+      background: #3d3734;
+      color: #eee2d7;
+      font-size: 12px;
+      padding: 18px 0;
+      margin-top: 16px;
+    }
+    footer a {
+      color: #ffe1c1;
+      text-decoration: none;
+    }
+    @media (max-width: 720px) {
+      nav {
+        float: none;
+        margin-top: 8px;
+      }
+      .hero-inner {
+        padding: 24px 0 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+        <div class="logo">늘좋은 일상돌봄·영양센터</div>
+        <nav>
+          <a href="#about">센터소개</a>
+          <a href="#service">일상돌봄서비스</a>
+          <a href="#nutrition">식사·영양 특화</a>
+          <a href="#guide">이용안내</a>
+          <a href="#contact">문의</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <div class="hero-badge">영양사·사회복지사가 함께하는 일상돌봄</div>
+          <h1 class="hero-title">오늘 하루도, 든든한 밥과 따뜻한 돌봄으로.</h1>
+          <p class="hero-sub">
+            울산 지역 어르신과 중장년을 위한<br>
+            <strong>일상지원 + 식사·영양 특화</strong> 바우처 돌봄서비스 센터입니다.
+          </p>
+          <div class="hero-cta">
+            <a href="#guide">이용 방법 보기</a>
+            <a href="#contact" class="outline">전화·상담 문의</a>
+          </div>
+        </div>
+        <div class="hero-illu">
+          <div class="hero-box">
+            <strong>누구에게 필요한가요?</strong>
+            <ul>
+              <li>혼자 식사 해결이 어려운 어르신</li>
+              <li>당뇨·고혈압 등 식단 조절이 필요한 분</li>
+              <li>가벼운 집안일·말벗이 필요한 분</li>
+            </ul>
+            <div style="margin-top:6px;font-size:12px;color:#aa7c4f;">
+              ☎ 지금은 예시 홈페이지입니다. 실제 번호·주소는 개설 후 넣으시면 돼요.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <h2>센터 소개</h2>
+        <div class="section-sub">늘좋은 일상돌봄·영양센터는 이렇게 운영됩니다.</div>
+        <div class="two-col">
+          <div>
+            <p>
+              늘좋은 일상돌봄·영양센터는 <strong>영양사 자격을 가진 센터장</strong>이
+              직접 운영하는 <strong>보건복지부 바우처 일상돌봄서비스 제공기관</strong>을 목표로 하고 있습니다.
+            </p>
+            <p>
+              돌봄은 일상을 지켜주는 일이고, 식사는 건강을 지켜주는 기본이라고 믿습니다.<br>
+              저희 센터는 <strong>“밥상까지 함께 돌보는 일상돌봄”</strong>을 실천합니다.
+            </p>
+          </div>
+          <div>
+            <div class="card">
+              <h3>운영 철학</h3>
+              <ul>
+                <li>사람을 사람답게 대하는 돌봄</li>
+                <li>영양을 바탕으로 한 건강한 일상</li>
+                <li>이용자·가족과의 솔직한 소통</li>
+                <li>투명하고 책임 있는 운영</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICE -->
+    <section id="service">
+      <div class="container">
+        <h2>일상돌봄서비스 안내</h2>
+        <div class="section-sub">바우처를 활용해 이런 도움을 받으실 수 있습니다.</div>
+        <div class="card-grid">
+          <div class="card">
+            <span class="tag">일상 지원</span>
+            <h3>가벼운 집안일·정리정돈</h3>
+            <ul>
+              <li>기초 청소, 빨래 개기, 정리 도와드리기</li>
+              <li>생활 공간 정돈, 안전 환경 점검</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="tag">정서 돌봄</span>
+            <h3>말벗·산책 동행</h3>
+            <ul>
+              <li>정기적인 말벗, 감정 나누기</li>
+              <li>근거리 산책·외출 동행</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="tag">안전 체크</span>
+            <h3>건강·생활 상태 확인</h3>
+            <ul>
+              <li>식사 여부·수분 섭취 확인</li>
+              <li>이상 징후 발견 시 가족·기관 연계</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="tag">맞춤 연계</span>
+            <h3>지역 자원 연결</h3>
+            <ul>
+              <li>복지관, 보건소, 병원 등 안내</li>
+              <li>필요 시 서비스 연계 상담</li>
+            </ul>
+          </div>
+        </div>
+        <div class="highlight-box" style="margin-top:16px;">
+          ※ 구체적인 서비스 내용과 바우처 시간·금액은
+          지역 지자체 및 보건복지부 지침에 따라 달라질 수 있습니다.
+          실제 개설 후 최신 기준에 맞추어 안내드립니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- NUTRITION -->
+    <section id="nutrition">
+      <div class="container">
+        <h2>식사·영양 특화 서비스</h2>
+        <div class="section-sub">영양사가 직접 설계하는 건강한 밥상 돌봄</div>
+        <div class="two-col">
+          <div>
+            <p>
+              “잘 먹는 것”은 곧 “잘 사는 것”이라고 생각합니다.<br>
+              저희 센터는 <strong>영양사 자격을 가진 센터장</strong>이
+              각 이용자분의 상태에 맞는 <strong>식사·영양 계획</strong>을 함께 세워드립니다.
+            </p>
+            <ul>
+              <li>질환·연령·식습관을 고려한 식단 방향 제안</li>
+              <li>도시락·배달식 이용 시 메뉴 선택 상담</li>
+              <li>부드러운 연화식·저염식 등 필요시 안내</li>
+              <li>식사 기록을 통한 영양 상태 점검</li>
+            </ul>
+          </div>
+          <div>
+            <div class="card">
+              <h3>이런 분들께 특히 추천드립니다</h3>
+              <ul>
+                <li>혼자 사시면서 식사를 자주 거르시는 어르신</li>
+                <li>혈압·혈당 조절 때문에 식단이 걱정되시는 분</li>
+                <li>삼키기 불편해 부드러운 식사가 필요하신 분</li>
+              </ul>
+              <div class="pill-list">
+                <span class="pill">영양 상담</span>
+                <span class="pill">식사 기록</span>
+                <span class="pill">도시락 메뉴 점검</span>
+                <span class="pill">가족과 함께 상의</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIDE -->
+    <section id="guide">
+      <div class="container">
+        <h2>이용 안내</h2>
+        <div class="section-sub">바우처를 통해 서비스 이용이 가능합니다.</div>
+        <div class="two-col">
+          <div>
+            <h3 style="font-size:15px;margin-bottom:6px;">이용 절차</h3>
+            <ol class="step-list">
+              <li>전화 또는 방문으로 간단 상담</li>
+              <li>바우처 자격 및 이용 가능 시간 확인</li>
+              <li>가정 방문·상세 상담 후 서비스 계획 수립</li>
+              <li>일상돌봄·식사·영양 서비스 시작</li>
+              <li>월별 이용 내역 안내 및 조정</li>
+            </ol>
+          </div>
+          <div>
+            <h3 style="font-size:15px;margin-bottom:6px;">이용 대상 (예시)</h3>
+            <ul>
+              <li>울산 지역에 거주하는 어르신·중장년</li>
+              <li>일상생활에 약간의 도움이 필요하신 분</li>
+              <li>식사 준비·섭취에 어려움이 있는 분</li>
+            </ul>
+            <div class="highlight-box" style="margin-top:8px;">
+              정확한 자격 기준과 바우처 신청 방법은
+              개설 후 지자체 및 보건복지부 지침을 기준으로 자세히 안내해드립니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <h2>문의 · 연락처</h2>
+        <div class="section-sub">궁금하신 점은 언제든 편하게 문의 주세요.</div>
+        <div class="contact-box">
+          <div>
+            <h3 style="font-size:15px;margin-bottom:4px;">센터 연락처 (예시)</h3>
+            <p>
+              전화: 010-0000-0000<br>
+              이메일: care@example.com<br>
+              주소: 울산 ○○구 ○○로 00, 0층 (예시)
+            </p>
+          </div>
+          <div>
+            <h3 style="font-size:15px;margin-bottom:4px;">상담 가능 시간</h3>
+            <p>
+              평일 09:00 ~ 18:00<br>
+              주말·공휴일은 사전 예약 상담
+            </p>
+            <p style="font-size:12px;color:#777;">
+              아직 준비 중인 센터라면, 실제 개소 후<br>
+              정확한 연락처와 주소로 수정해서 사용하시면 됩니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© 2025 늘좋은 일상돌봄·영양센터. All rights reserved.</div>
+      <div style="margin-top:4px;">※ 이 페이지는 시안 예시입니다. 실제 운영 시 내용·연락처·주소를 수정해 사용하세요.</div>
+    </div>
+  </footer>
+</body>
+</html>
